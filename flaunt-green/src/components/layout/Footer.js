@@ -7,9 +7,9 @@ const footerLinks = [
   {
     heading: "Shop",
     links: [
-      { label: "New Arrivals", href: "/new" },
+      { label: "New Arrivals", href: "/shop" },
       { label: "Collection", href: "/collections" },
-      { label: "Dog Togs", href: "/dog-togs" },
+      { label: "Dog Togs", href: "/dog_togs" },
       { label: "Shop All", href: "/shop" },
     ],
   },
@@ -17,7 +17,7 @@ const footerLinks = [
     heading: "About",
     links: [
       { label: "Our Story", href: "/our-story" },
-      { label: "Journal", href: "/blog" },
+      { label: "Journal", href: "/journal" },
       { label: "Sustainability", href: "/sustainability" },
     ],
   },
