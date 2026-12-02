@@ -19,20 +19,45 @@ export const MEN_SIZE_CHART = [
 ];
 
 export const PET_SIZE_CHART = [
-  { size: "XS", neck: "10–12", chest: "14–18", weight: "Up to 3 kg" },
-  { size: "S",  neck: "12–14", chest: "18–22", weight: "3–7 kg" },
-  { size: "M",  neck: "14–16", chest: "22–26", weight: "7–12 kg" },
-  { size: "L",  neck: "16–18", chest: "26–31", weight: "12–20 kg" },
-  { size: "XL", neck: "18–20", chest: "31–36", weight: "20–30 kg" },
+  { size: "XS",  neck: "8-12",  girth: "15-17", length: "8-10" },
+  { size: "S",   neck: "12-16", girth: "19-21", length: "11-13" },
+  { size: "M",   neck: "16-18", girth: "23-25", length: "16-18" },
+  { size: "L",   neck: "18-20", girth: "27-29", length: "18-20" },
+  { size: "XL",  neck: "20-22", girth: "30-34", length: "20-24" },
+  { size: "XXL", neck: "22-24", girth: "36-40", length: "26-30" },
+];
+
+const DOG_TOGS_SLUGS = [
+  "skippers-shirt",
+  "hatch-coat",
+  "sailors-shirt",
+  "high-tide-coat",
+  "reversible-lehenga-dress",
+  "reversible-bandhgala",
 ];
 
 /**
  * Resolve which chart to show on the PDP based on the customer's
- * navigation path gender segment ("her", "him", "dog-togs", "dog_togs").
+ * navigation path gender segment ("her", "him", "dog-togs", "dog_togs")
+ * or product slug/collection fallback.
  */
-export function getSizeGuide(breadcrumbPath = "") {
-  const p = breadcrumbPath || "";
+export function getSizeGuide(breadcrumbPath = "", productSlug = "", collectionName = "") {
+  const p = (breadcrumbPath || "").toLowerCase();
+  const cleanSlug = (productSlug || "").trim().toLowerCase();
+  const collection = (collectionName || "").toLowerCase();
+  const isDogProduct =
+    /dog/.test(p) ||
+    /dog/.test(collection) ||
+    DOG_TOGS_SLUGS.some((s) => cleanSlug === s || cleanSlug.startsWith(`${s}-`));
+
+  if (isDogProduct) {
+    return {
+      // title: "Dog Togs Size Guide",
+      chart: PET_SIZE_CHART,
+      image: "/assets/dogtogs/dog-size-guide.jpg",
+      // note: "Measure around the neck, chest girth, and back length. If between sizes, size up for comfort.",
+    };
+  }
   if (/him/.test(p)) return { title: "Men's Size Guide", chart: MEN_SIZE_CHART, note: "Measurements in inches. If between sizes, we recommend sizing up for a relaxed fit." };
-  if (/dog/.test(p)) return { title: "Pet Size Guide", chart: PET_SIZE_CHART, note: "Measure around the neck and the widest part of the chest. If between sizes, size up for comfort." };
   return { title: "Women's Size Guide", chart: WOMEN_SIZE_CHART, note: "Measurements in inches. If between sizes, we recommend sizing up for a relaxed fit." };
 }

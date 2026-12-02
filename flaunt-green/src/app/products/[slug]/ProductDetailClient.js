@@ -1413,6 +1413,8 @@ export default function ProductDetailClient({ slug, breadcrumbPath: propBreadcru
         open={sizeGuideOpen}
         onClose={() => setSizeGuideOpen(false)}
         breadcrumbPath={breadcrumbPath}
+        productSlug={slug}
+        collectionName={product.collection}
       />
     </div>
   );

@@ -1,11 +1,18 @@
 "use client";
 
 import { useEffect } from "react";
+import Image from "next/image";
 import { X } from "lucide-react";
 import { getSizeGuide } from "@/data/sizeGuide";
 
-export default function SizeGuideModal({ open, onClose, breadcrumbPath = "" }) {
-  const { title, chart, note } = getSizeGuide(breadcrumbPath);
+export default function SizeGuideModal({
+  open,
+  onClose,
+  breadcrumbPath = "",
+  productSlug = "",
+  collectionName = "",
+}) {
+  const { title, chart, note, image } = getSizeGuide(breadcrumbPath, productSlug, collectionName);
 
   useEffect(() => {
     if (!open) return;
@@ -63,36 +70,49 @@ export default function SizeGuideModal({ open, onClose, breadcrumbPath = "" }) {
             {title === "Women's Size Guide" ? "Women's Body Measurements in Inches" : title}
           </h3>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-center border-collapse border border-black">
-              <thead>
-                <tr className="bg-black text-white">
-                  <th className="py-3 px-4 border border-black font-serif text-lg text-left bg-black text-white w-1/4">
-                    {/* Empty top-left cell */}
-                  </th>
-                  {sizes.map((size) => (
-                    <th key={size} className="py-3 px-4 border border-black font-serif text-lg font-normal bg-black text-white">
-                      {size}
+          {image ? (
+            <div className="w-full overflow-hidden rounded-lg bg-[#F7F7F5]">
+              <Image
+                src={image}
+                alt={title}
+                width={1024}
+                height={857}
+                className="w-full h-auto object-contain"
+                priority
+              />
+            </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-center border-collapse border border-black">
+                <thead>
+                  <tr className="bg-black text-white">
+                    <th className="py-3 px-4 border border-black font-serif text-lg text-left bg-black text-white w-1/4">
+                      {/* Empty top-left cell */}
                     </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {measurementKeys.map((key) => (
-                  <tr key={key} className="bg-white hover:bg-gray-50 transition-colors">
-                    <td className="py-4 px-4 border border-black text-left font-serif text-lg text-[#1a1a1a]">
-                      {capitalize(key)}
-                    </td>
-                    {chart.map((row) => (
-                      <td key={`${key}-${row.size}`} className="py-4 px-4 border border-black font-serif text-lg text-[#1a1a1a]">
-                        {row[key]}
-                      </td>
+                    {sizes.map((size) => (
+                      <th key={size} className="py-3 px-4 border border-black font-serif text-lg font-normal bg-black text-white">
+                        {size}
+                      </th>
                     ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {measurementKeys.map((key) => (
+                    <tr key={key} className="bg-white hover:bg-gray-50 transition-colors">
+                      <td className="py-4 px-4 border border-black text-left font-serif text-lg text-[#1a1a1a]">
+                        {capitalize(key)}
+                      </td>
+                      {chart.map((row) => (
+                        <td key={`${key}-${row.size}`} className="py-4 px-4 border border-black font-serif text-lg text-[#1a1a1a]">
+                          {row[key]}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
 
           {note && (
             <p className="text-sm mt-6 text-gray-600 font-sans">
