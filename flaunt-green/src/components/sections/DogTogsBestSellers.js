@@ -34,7 +34,7 @@ export default function DogTogsBestSellers() {
         {bestSellers.map((item) => (
           <Link
             key={item.id}
-            href={`/dog-togs/${item.slug}`}
+            href="/dog_togs/products"
             className="best-sellers-item"
           >
             <Image

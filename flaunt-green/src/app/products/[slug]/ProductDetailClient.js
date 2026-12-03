@@ -841,7 +841,9 @@ function getBreadcrumbTrail(path, productName) {
     const info = BREADCRUMB_ROUTE_INFO[part];
     if (!info) return;
     href = href ? `${href}/${part}` : info.href || `/${part}`;
-    trail.push({ label: info.label, href });
+    const crumbHref =
+      parts[0] === "dog_togs" && part === "collections" ? "/dog_togs" : href;
+    trail.push({ label: info.label, href: crumbHref });
   });
   if (trail.length === 0) trail.push({ label: "Shop", href: "/shop" });
   trail.push({ label: productName, href: null });
