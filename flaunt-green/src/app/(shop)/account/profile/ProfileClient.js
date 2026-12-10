@@ -341,15 +341,6 @@ export default function ProfileClient() {
           </div>
         </form>
       </SectionCard>
-
-      {/* Danger Zone */}
-      <div className="bg-red-50 rounded-2xl border border-red-100 p-5">
-        <h3 className="text-sm font-bold text-red-700 mb-1">Danger Zone</h3>
-        <p className="text-xs text-red-600 mb-3">Once you delete your account, all data is permanently removed. This action cannot be undone.</p>
-        <button className="text-xs px-4 py-2 rounded-xl border border-red-300 text-red-600 hover:bg-red-100 transition-colors font-medium">
-          Delete My Account
-        </button>
-      </div>
     </div>
   );
 }
