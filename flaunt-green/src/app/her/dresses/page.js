@@ -7,6 +7,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { productsApi } from '@/services/api';
 import { getImageUrl } from '@/lib/axios';
+import { getProductHref } from '@/lib/productLinks';
 
 const CARD_GAP = 20;
 const SCROLL_AMOUNT = 220 + CARD_GAP;
@@ -116,7 +117,7 @@ function CategoryRow({ cat }) {
             {cat.products.map((product) => (
               <Link
                 key={product._id}
-                href={`/products/${product.slug}?path=her/${cat.slug}`}
+                href={getProductHref(product, `her/${cat.slug}`)}
                 className="her-dresses-scroll block bg-white overflow-hidden rounded-xl group shadow-sm"
                 style={{ flex: '0 0 220px' }}
               >
@@ -256,7 +257,7 @@ export default function HerDressesPage() {
               {productsList.map((product) => (
                 <Link
                   key={product._id}
-                  href={`/products/${product.slug}?path=her/dresses`}
+                  href={getProductHref(product, 'her/dresses')}
                   className="block bg-white overflow-hidden rounded-xl group shadow-sm"
                 >
                   <div className="relative w-full overflow-hidden rounded-t-xl" style={{ aspectRatio: "3 / 4" }}>

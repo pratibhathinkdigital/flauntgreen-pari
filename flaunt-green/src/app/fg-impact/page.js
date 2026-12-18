@@ -15,7 +15,7 @@ export default function FGImpactPage() {
       {/* Hero Section */}
       <section className="relative w-full h-[60vh] min-h-[400px]">
         <Image 
-          src="/assets/Sustainability/FG_Impact/FGImpactLP.png" 
+          src="/assets/FGImpactLP.jpg" 
           alt="FG Impact" 
           fill 
           className="object-cover"

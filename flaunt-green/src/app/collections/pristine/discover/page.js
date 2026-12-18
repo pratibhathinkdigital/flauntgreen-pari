@@ -7,13 +7,14 @@ import Link from "next/link";
 
 const imagePathPrefix = "/assets/pristine/Disover Pristine/";
 const imagesVideosPrefix = "/assets/pristine/Disover Pristine/IMAGES_VIDEOS/";
+const pristineLogo = `${imagesVideosPrefix}pristinelogo.png`;
 
 export default function DiscoverPristinePage() {
   return (
     <div className="bg-white text-gray-900 font-sans">
       <Header />
 
-      {/* Hero Section - TILE 1.PNG with Pristine geometric logo */}
+      {/* Hero Section - TILE 1.PNG with Pristine logo */}
       <section className="relative w-full" style={{ minHeight: '60vh' }}>
         {/* Background Image */}
         <img
@@ -23,52 +24,17 @@ export default function DiscoverPristinePage() {
           style={{ maxHeight: '70vh', minHeight: '380px', objectPosition: 'center 40%' }}
         />
 
-        {/* Geometric Logo Overlay - centered on image */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="relative flex items-center justify-center" style={{ width: '320px', height: '320px' }}>
-
-            {/* SVG Triangle + accent lines */}
-            <svg
-              viewBox="0 0 320 320"
-              className="absolute inset-0 w-full h-full"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              {/* Large outlined triangle */}
-              <polygon
-                points="160,18 305,290 15,290"
-                fill="none"
-                stroke="white"
-                strokeWidth="1.5"
-                strokeOpacity="0.85"
-              />
-              {/* Small filled triangle at top */}
-              <polygon
-                points="160,10 178,42 142,42"
-                fill="white"
-                fillOpacity="0.9"
-              />
-              {/* Copper/terracotta accent — left angled line */}
-              <line x1="15" y1="290" x2="100" y2="230" stroke="#b87c5a" strokeWidth="1.8" strokeOpacity="0.9" />
-              {/* Copper/terracotta accent — bottom horizontal line segment */}
-              <line x1="100" y1="290" x2="200" y2="290" stroke="#b87c5a" strokeWidth="1.8" strokeOpacity="0.9" />
-            </svg>
-
-            {/* Cursive "Pristine" text */}
-            <span
-              className="relative z-10 text-white select-none"
-              style={{
-                fontFamily: "var(--font-playwrite-au-vic), cursive",
-                fontSize: 'clamp(2.8rem, 7vw, 4.5rem)',
-                fontWeight: 400,
-                letterSpacing: '0.02em',
-                textShadow: '0 2px 12px rgba(0,0,0,0.35)',
-                lineHeight: 1,
-                marginTop: '10px',
-              }}
-            >
-              Pristine
-            </span>
-          </div>
+        {/* Pristine logo overlay - centered on image */}
+        <div className="absolute inset-0 flex items-center justify-center px-6">
+          <Image
+            src={pristineLogo}
+            alt="Pristine logo"
+            width={3300}
+            height={2550}
+            sizes="(max-width: 768px) 62vw, 420px"
+            priority
+            className="h-auto w-[min(62vw,420px)] object-contain"
+          />
         </div>
       </section>
 
@@ -81,7 +47,7 @@ export default function DiscoverPristinePage() {
           These natural reserves of freshwater deed 12 river basins, including 10 major transboundary river systems, and sustain 240 million people within its mountains and 1.65 billion on the expansive plains downstream through agriculture.
         </p>
         <p className="text-base md:text-lg font-light leading-relaxed text-gray-800">
-          Hosting the world's highest peaks, its altitudes still sustain four global biodiversity hotspots. Within its changing elevations, frozen peaks descend into forests, grasslands, wetlands and river valleys, creating a remarkable concentration of ecological diversity. The diversity is not only ecological - generations of communities have developed distinct cultures, knowledge systems, architecture, agriculture, and clothing in response to the landscapes they inhabit.
+          Hosting the world's highest peaks, its altitudes still sustain four global biodiversity hotspots.  Within its changing elevations, frozen peaks descend into forests, grasslands, wetlands and river valleys, creating a remarkable concentration of ecological diversity. The diversity is not only ecological - generations of communities have developed distinct cultures, knowledge systems, architecture, agriculture, and clothing in response to the landscapes they inhabit.
         </p>
         <p className="text-base md:text-lg font-light leading-relaxed font-medium text-gray-900 mt-4">
           Glaciers are more than frozen water - they are regulators of climate, guardians of ecosystems, and silent protectors of the communities downstream.
@@ -133,7 +99,7 @@ export default function DiscoverPristinePage() {
       <section className="w-full bg-white">
         {/* Top image — upper crop of TILE 3.PNG (snowy mountain peaks) */}
         <img
-          src={`${imagesVideosPrefix}TILE 3.PNG`}
+          src={`${imagesVideosPrefix}TILE 31.PNG`}
           alt="A Landscape in Transition - Himalayan peaks"
           className="w-full object-cover"
           style={{ maxHeight: '25vh', minHeight: '180px', objectPosition: 'center top' }}
@@ -175,38 +141,6 @@ export default function DiscoverPristinePage() {
       {/* Page 5: TILE 3 - Environmental Threats */}
       <section className="py-24 bg-[#fbfbfb] px-4 md:px-8 text-center">
         <div className="w-full space-y-12">
-          <h2 className="font-sans font-bold leading-tight mb-4"
-            style={{
-              fontFamily: "var(--font-heading), 'Cormorant Garamond', serif",
-              fontSize: "clamp(24px, 3vw, 36px)",
-              color: "#1C2A3A",
-            }}>
-            Environmental Threats Facing the Third Pole
-          </h2>
-          <p className="text-lg font-light leading-relaxed w-full px-4 md:px-12">
-            The HKH regions is facing existential threat due to drastic climatic changes causing - glaciers to melt, increased temperatures, deforestation and loss of biodiversity, and water scarcity.<br />
-            These eventually lead to water shortages, floods, and damage to ecosystems and local communities.
-          </p>
-
-          <div className="py-12 w-full grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-16">
-            {[
-              { src: "1.png", label: "MELTING GLACIERS" },
-              { src: "2.png", label: "GLOBAL WARMING" },
-              { src: "3.png", label: "BIODIVERSITY LOSS" },
-              { src: "4.png", label: "WATER SCARCITY" },
-            ].map((icon) => (
-              <div key={icon.src} className="flex flex-col items-center">
-                <img
-                  src={`${imagePathPrefix}discover pristine icons/${icon.src}`}
-                  alt={icon.label}
-                  className="w-full max-w-[220px] aspect-square object-contain"
-                />
-                <p className="mt-5 text-base md:text-lg font-medium tracking-wide" style={{ color: "#1C2A3A" }}>
-                  {icon.label}
-                </p>
-              </div>
-            ))}
-          </div>
 
           <h3 className="font-sans font-bold leading-tight mb-4"
             style={{
@@ -346,17 +280,21 @@ export default function DiscoverPristinePage() {
       </section>
 
       {/* Page 9 */}
-      <section className="py-32 flex flex-col items-center justify-center bg-gray-50 border-t border-gray-200">
-        <div className="text-5xl md:text-7xl font-light tracking-wide font-serif mb-8 text-[#5a5a5a] opacity-30">
-          Pristine
-        </div>
-        <h2 className="text-xl md:text-2xl tracking-widest uppercase font-medium text-gray-800">PRISTINE STATEMENT PIECE ??</h2>
-        <div className="mt-16">
+      <section className="py-24 flex flex-col items-center justify-center bg-gray-50 border-t border-gray-200">
+        <Image
+          src={pristineLogo}
+          alt="Pristine logo"
+          width={3300}
+          height={2550}
+          sizes="(max-width: 768px) 64vw, 380px"
+          className="h-auto w-[min(64vw,380px)] object-contain mb-12"
+        />
+        <div>
           <Link
-            href="/collections/pristine"
+            href="/collections/pristine#products"
             className="rounded-none inline-block text-center text-sm uppercase tracking-[3px] font-semibold px-[40px] py-[18px] bg-[#8C7A4E] text-[#F5F1E8] transition-all duration-[250ms] hover:bg-[#7A6A3E]"
           >
-            Back to Pristine
+            Explore Products
           </Link>
         </div>
       </section>

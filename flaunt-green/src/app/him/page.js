@@ -7,6 +7,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { productsApi } from '@/services/api';
 import { getImageUrl } from '@/lib/axios';
+import { getProductHref } from '@/lib/productLinks';
 
 const brandFonts = {
   heading: "var(--font-heading), 'Cormorant Garamond', serif",
@@ -118,7 +119,7 @@ function CategoryRow({ cat }) {
             {cat.products.map((product) => (
               <Link
                 key={product._id}
-                href={`/products/${product.slug}?path=him`}
+                href={getProductHref(product, 'him')}
                 className="him-scroll-container block bg-white overflow-hidden rounded-xl group shadow-sm"
                 style={{ flex: '0 0 220px' }}
               >

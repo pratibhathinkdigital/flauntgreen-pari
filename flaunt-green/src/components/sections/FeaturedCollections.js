@@ -94,7 +94,7 @@ export default function FeaturedCollections() {
             {featuredCollections.subheading}
           </p>
           <button
-            className="self-start inline-block text-xs uppercase tracking-[1.5px] font-medium px-4 py-[14px] border border-[var(--gold)] bg-transparent text-[#1C2A3A] transition-all duration-[250ms] hover:bg-[var(--gold)] hover:text-[#F5F1E8]"
+            className="self-start inline-block text-xs uppercase tracking-[1.5px] font-medium px-4 py-[14px] border border-[var(--gold)] bg-transparent text-[#1C2A3A] transition-all duration-[250ms] hover:bg-[var(--gold)] hover:text-[#F5F1E8]" href="/shop"
           >
             {featuredCollections.buttonText}
           </button>

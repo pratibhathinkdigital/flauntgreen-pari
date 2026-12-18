@@ -1027,6 +1027,7 @@ export default function ProductDetailClient({ slug, breadcrumbPath: propBreadcru
   const [reviews, setReviews] = useState([]);
   const [stats, setStats] = useState({ count: 0, avg: 0, distribution: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 } });
   const searchParams = useSearchParams();
+  const collectionHint = searchParams.get("collection") || "";
   const cart = useCartStore();
   const toggleWishlist = useWishlistStore((s) => s.toggleItem);
   const isWishlisted = useWishlistStore((s) =>
@@ -1417,6 +1418,11 @@ export default function ProductDetailClient({ slug, breadcrumbPath: propBreadcru
         breadcrumbPath={breadcrumbPath}
         productSlug={slug}
         collectionName={product.collection}
+        collectionSlug={apiProduct?.collection?.slug || collectionHint}
+        categoryName={apiProduct?.category?.name || ""}
+        categorySlug={apiProduct?.category?.slug || ""}
+        categorySection={apiProduct?.category?.section || ""}
+        isDogProduct={Boolean(apiProduct?.is_dog_product) || Boolean(DOG_TOGS_FALLBACK[slug])}
       />
     </div>
   );

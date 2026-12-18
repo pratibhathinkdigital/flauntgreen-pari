@@ -280,7 +280,7 @@ export default function OurStoryPage() {
               </div>
               <div className="w-full lg:w-1/2 flex flex-col">
                 <h3 className="text-3xl font-bold mb-2" style={{ fontFamily: "var(--font-heading), 'Cormorant Garamond', serif", color: "#1C2A3A" }}>
-                 SUPPORT TEAM,
+                 SUPPORT TEAM
                 </h3>
                 <h4 className="text-sm uppercase tracking-widest text-gray-500 mb-6"> GREEN INITIATIVES & SUSTAINABLE SOLUTIONS</h4>
                 <p className="text-[#1C2A3A] leading-relaxed text-lg mt-4" style={{ fontFamily: "'Gill Sans', 'Gill Sans MT', Calibri, var(--font-sans), system-ui, sans-serif" }}>

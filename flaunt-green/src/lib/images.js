@@ -25,7 +25,7 @@ export const images = {
     mission: "/assets/OurMission.png",
     guide: "/assets/SlowFashionGuide1.jpg",
     materials: "/assets/OurMaterials1.jpg",
-    impact: "/assets/FGImpact.png",
+    impact: "/assets/FGImpactLP.jpg",
   },
   featuredBlogs: {
     blog1: "https://picsum.photos/seed/grani-blog1/800/600",

@@ -11,8 +11,22 @@ export default function SizeGuideModal({
   breadcrumbPath = "",
   productSlug = "",
   collectionName = "",
+  collectionSlug = "",
+  categoryName = "",
+  categorySlug = "",
+  categorySection = "",
+  isDogProduct = false,
 }) {
-  const { title, chart, note, image } = getSizeGuide(breadcrumbPath, productSlug, collectionName);
+  const { title, image, pdf, width, height } = getSizeGuide({
+    breadcrumbPath,
+    productSlug,
+    collectionName,
+    collectionSlug,
+    categoryName,
+    categorySlug,
+    categorySection,
+    isDogProduct,
+  });
 
   useEffect(() => {
     if (!open) return;
@@ -29,14 +43,6 @@ export default function SizeGuideModal({
 
   if (!open) return null;
 
-  // Extract sizes for the top header row
-  const sizes = chart.map((row) => row.size);
-  // Extract measurement types (e.g., "bust", "waist", "hips") for the left column
-  const measurementKeys = Object.keys(chart[0] || {}).filter((key) => key !== "size");
-
-  // Helper to capitalize the measurement name
-  const capitalize = (str) => str.charAt(0).toUpperCase() + str.slice(1);
-
   return (
     <div
       className="fixed inset-0 z-[120] flex items-center justify-center p-4"
@@ -47,7 +53,7 @@ export default function SizeGuideModal({
       <div className="absolute inset-0 bg-black/50" onClick={onClose} />
 
       <div
-        className="relative w-full max-w-2xl bg-white shadow-2xl rounded-xl p-8"
+        className="relative w-full max-w-5xl bg-white shadow-2xl rounded-xl p-6 md:p-8"
         style={{ maxHeight: "90vh", overflowY: "auto" }}
       >
         <button
@@ -60,65 +66,58 @@ export default function SizeGuideModal({
 
         <div className="mt-4">
           <h3
-            className="font-heading mb-4"
+            className="font-heading mb-4 pr-10"
             style={{
               fontFamily: "var(--font-heading), 'Cormorant Garamond', serif",
               fontSize: "26px",
               color: "#1a1a1a",
             }}
           >
-            {title === "Women's Size Guide" ? "Women's Body Measurements in Inches" : title}
+            {title}
           </h3>
 
           {image ? (
-            <div className="w-full overflow-hidden rounded-lg bg-[#F7F7F5]">
-              <Image
-                src={image}
-                alt={title}
-                width={1024}
-                height={857}
-                className="w-full h-auto object-contain"
-                priority
-              />
-            </div>
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-center border-collapse border border-black">
-                <thead>
-                  <tr className="bg-black text-white">
-                    <th className="py-3 px-4 border border-black font-serif text-lg text-left bg-black text-white w-1/4">
-                      {/* Empty top-left cell */}
-                    </th>
-                    {sizes.map((size) => (
-                      <th key={size} className="py-3 px-4 border border-black font-serif text-lg font-normal bg-black text-white">
-                        {size}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {measurementKeys.map((key) => (
-                    <tr key={key} className="bg-white hover:bg-gray-50 transition-colors">
-                      <td className="py-4 px-4 border border-black text-left font-serif text-lg text-[#1a1a1a]">
-                        {capitalize(key)}
-                      </td>
-                      {chart.map((row) => (
-                        <td key={`${key}-${row.size}`} className="py-4 px-4 border border-black font-serif text-lg text-[#1a1a1a]">
-                          {row[key]}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-
-          {note && (
-            <p className="text-sm mt-6 text-gray-600 font-sans">
-              * {note}
-            </p>
-          )}
+            <>
+              <div className="w-full overflow-hidden rounded-lg bg-[#F7F7F5]">
+                <Image
+                  src={encodeURI(image)}
+                  alt={title}
+                  width={width}
+                  height={height}
+                  className="w-full h-auto object-contain"
+                  priority
+                />
+              </div>
+              {pdf ? (
+                <a
+                  href={encodeURI(pdf)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-block text-sm uppercase tracking-[2px] text-[#8C7A4E] underline"
+                >
+                  Open size chart in a new tab
+                </a>
+              ) : null}
+            </>
+          ) : pdf ? (
+            <>
+              <div className="w-full overflow-hidden rounded-lg bg-[#F7F7F5]">
+                <iframe
+                  src={encodeURI(pdf)}
+                  title={title}
+                  className="h-[65vh] w-full border-0"
+                />
+              </div>
+              <a
+                href={encodeURI(pdf)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-block text-sm uppercase tracking-[2px] text-[#8C7A4E] underline"
+              >
+                Open size chart in a new tab
+              </a>
+            </>
+          ) : null}
         </div>
       </div>
     </div>
