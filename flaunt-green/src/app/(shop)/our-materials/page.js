@@ -15,7 +15,7 @@ const materials = [
       "Unlike conventionally manufactured textiles, handloom weaving requires little to no electricity during the weaving process, helping reduce carbon emissions while celebrating traditional craftsmanship. Choosing handloom fabrics also supports artisan communities, preserves generations of weaving knowledge, discourages excess production while encouraging a more mindful approach to fashion.",
       "By sourcing organic cotton, we support farming practices that avoid the use of synthetic pesticides and fertilizers commonly used in conventional cotton cultivation. These methods can contribute to healthier soil ecosystems and promote more responsible agricultural practices.",
     ],
-    image: "/images/organic-cotton.jpg",
+    image: "/assets/Sustainability/our%20materials/ORGANIC%20HANDLOOMED%20COTTON.png",
     imageAlt: "Organic Handloomed Cotton Loom and Weaving",
   },
   {
@@ -31,7 +31,7 @@ const materials = [
         <strong className="font-semibold text-slate-900">55% hemp and 45% organic cotton</strong>, combining the strength and breathability of hemp with the softness and comfort of organic cotton.
       </span>,
     ],
-    image: "/images/hemp-fabric.jpg",
+    image: "/assets/Sustainability/our%20materials/HEMP.png",
     imageAlt: "Sustainable Hemp Plant and Linen Fabric",
   },
   {
@@ -44,7 +44,7 @@ const materials = [
       "Because it is primarily handmade, khadi can have a lower environmental footprint than many industrially manufactured textiles. Made from natural fibres, khadi is biodegradable under appropriate conditions, offering an alternative to synthetic materials. Its beautifully imperfect weave - often a hallmark of authentic khadi combined with its enduring versatility and understated elegance, makes it a fabric designed to transcend trends and seasons.",
       "In our PRISTINE collection we have offered three different types of Khadi to showcase the versatility of this fabric.",
     ],
-    image: "/images/khadi-spinning.jpg",
+    image: "/assets/Sustainability/our%20materials/KHADI.png",
     imageAlt: "Traditional Khadi Hand Spinning Wheel Charkha",
   },
   {
@@ -56,7 +56,7 @@ const materials = [
       "Certified to have up to 50% lower water impact and carbon emissions than conventional viscose according to standardized lifecycle assessments, ECOVERO™ supports more responsible material choices. Its wood-based cellulose origins provide traceability throughout the supply chain, while its plant-derived composition is biodegradable under appropriate conditions.",
       "At Pristine, we choose ECOVERO™ for its refined aesthetic, exceptional comfort, and thoughtful origins. The result is consciously crafted garments that bring together modern innovation, enduring style, and timeless sophistication.",
     ],
-    image: "/images/ecovero-fabric.jpg",
+    image: "/assets/Sustainability/our%20materials/ECOVERO.png",
     imageAlt: "ECOVERO Eco Viscose Fiber Fabric",
   },
   {
@@ -80,7 +80,7 @@ const materials = [
       </span>,
       "Our PRISTINE Collection offers Modal choices for everyday workwear comfort.",
     ],
-    image: "/images/modal-fabric.jpg",
+    image: "/assets/Sustainability/our%20materials/MODAL.png",
     imageAlt: "Sustainable Lenzing Modal Fabric",
   },
   {
@@ -93,7 +93,7 @@ const materials = [
       "With its luxurious feel, understated sophistication, and innovative origins, Orange Viscose represents a future-facing approach to fashion—where thoughtful design and conscious material choices come together.",
       "In EVOLVE, we have juxtaposed the fluid elegance of Orange Viscose fabric with the structured handwoven fabrics to create a balance of movement, texture, and craftsmanship.",
     ],
-    image: "/images/ecovero-fabric.jpg",
+    image: "/assets/Sustainability/our%20materials/ORANGE%20VISCOSE%20%20FABRIC.png",
     imageAlt: "Orange Viscose Sustainable Fabric",
   },
 ];
@@ -102,6 +102,8 @@ const trimsList = [
   {
     id: "corozo",
     title: "COROZO BUTTONS",
+    image: "/assets/Sustainability/our%20materials/COROZO%20BUTTONS.png",
+    imageAlt: "Corozo Buttons",
     tagline: "Vegetable Ivory from Tagua Palm Seeds",
     paragraphs: [
       "Thoughtful design extends beyond fabric to every detail of a garment. Our Corozo buttons are crafted from the dense inner seed (endosperm) of the tagua palm fruit, a renewable natural resource harvested without felling the trees themselves. Often referred to as “vegetable ivory,” corozo is prized for its hardness, durability, natural beauty, and refined finish.",
@@ -114,6 +116,8 @@ const trimsList = [
   {
     id: "coconut",
     title: "COCONUT BUTTONS",
+    image: "/assets/Sustainability/our%20materials/COCONUT%20SHELL%20BUTTONS.png",
+    imageAlt: "Coconut Buttons",
     tagline: "Repurposed Agricultural By-product",
     paragraphs: [
       "Exploring yet another aspect of sustainability we experimented with coconut buttons - crafted from discarded coconut shells that would otherwise become agricultural waste.",
@@ -125,6 +129,8 @@ const trimsList = [
   {
     id: "coats-threads",
     title: "RECYCLED COATS® THREADS",
+    image: "/assets/Sustainability/our%20materials/RECYCLED%20COATS%20THREADS.png",
+    imageAlt: "Recycled Coats Threads",
     tagline: "High-Performance Recycled Sewing Threads",
     paragraphs: [
       "At Flaunt Green, thoughtful design extends beyond fabric to every stitch. That's why we use recycled sewing threads from Coats Group, a global leader in innovative and responsible textile solutions.",
@@ -136,6 +142,8 @@ const trimsList = [
   {
     id: "ykk-zippers",
     title: "RECYCLED YKK® ZIPPERS",
+    image: "/assets/Sustainability/our%20materials/YKK%20ZIPPERS.png",
+    imageAlt: "Recycled YKK Zippers",
     tagline: "Globally Recognized Recycled Fasteners",
     paragraphs: [
       "We believe thoughtful design extends to every detail, including the trims and closures that bring a garment to life. That's why we incorporate recycled zippers from YKK®, a globally recognised leader in high-quality fastening solutions.",
@@ -144,35 +152,6 @@ const trimsList = [
     ],
   },
 ];
-
-const SPOOL_ART = (
-  <svg
-    className={styles.mtSpool}
-    viewBox="0 0 120 150"
-    width="120"
-    height="150"
-    aria-hidden="true"
-    focusable="false"
-  >
-    <rect x="14" y="6" width="92" height="16" rx="8" fill="#cbbfa4" />
-    <rect x="14" y="128" width="92" height="16" rx="8" fill="#cbbfa4" />
-    <rect x="28" y="22" width="64" height="106" fill="#b8965a" />
-    {[32, 42, 52, 62, 72, 82, 92, 102, 112, 122].map((y) => (
-      <line key={y} x1="28" y1={y} x2="92" y2={y} stroke="rgba(0,0,0,0.16)" strokeWidth="1" />
-    ))}
-  </svg>
-);
-
-const trimArt = {
-  corozo: <div className={styles.mtButton} aria-hidden="true" />,
-  coconut: <div className={`${styles.mtButton} ${styles.mtButtonCoconut}`} aria-hidden="true" />,
-  "coats-threads": SPOOL_ART,
-  "ykk-zippers": (
-    <div className={styles.mtZip} aria-hidden="true">
-      <span className={styles.mtZipSlider} />
-    </div>
-  ),
-};
 
 const TINT_SECTIONS = ["hemp", "ecovero"];
 const BLUSH_SECTIONS = ["viscose-orange"];
@@ -187,7 +166,7 @@ export default function OurMaterialsPage() {
       {/* Hero Section */}
       <section className={styles.mtHero}>
         <Image
-          src="/images/our-materials-hero.jpg"
+          src="/assets/Sustainability/our%20materials/hero.jpg"
           alt="Our Materials - Handloom Cotton Threads"
           fill
           priority
@@ -298,7 +277,15 @@ export default function OurMaterialsPage() {
 
         {/* Display Card for Active Trim */}
         <div className={styles.mtPanel} role="tabpanel" id="trim-panel" aria-labelledby={`trim-tab-${activeTrim.id}`}>
-          <div className={styles.mtArt}>{trimArt[activeTrim.id]}</div>
+          <div className={styles.mtArt}>
+            <Image
+              src={activeTrim.image}
+              alt={activeTrim.imageAlt}
+              fill
+              sizes="(min-width: 861px) 250px, 100vw"
+              className={styles.mtArtImage}
+            />
+          </div>
           <div className={styles.mtPanelContent}>
             <span className={styles.mtTag}>{activeTrim.tagline}</span>
             <h3 className={styles.mtTrimTitleSmall}>{activeTrim.title}</h3>

@@ -303,12 +303,13 @@
 }
 
 .mtArt {
+  position: relative;
   background: #eef2e9;
-  display: grid;
-  justify-items: center;
-  align-content: start;
-  padding: clamp(28px, 5vw, 56px) 1rem;
-  min-height: 220px;
+  min-height: 320px;
+}
+
+.mtArtImage {
+  object-fit: cover;
 }
 
 .mtPanelContent {
@@ -342,76 +343,6 @@
   border-radius: 2px;
 }
 
-/* ── Decorative illustrations (pure CSS / inline SVG) ── */
-.mtButton {
-  --b1: #fbf5e6;
-  --b2: #e6d9bd;
-  --b3: #cbb98f;
-  --hole: #7a6a4a;
-  position: relative;
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, var(--b1), var(--b2) 58%, var(--b3));
-  box-shadow:
-    0 12px 20px rgba(0, 0, 0, 0.2),
-    inset 0 0 0 9px rgba(255, 255, 255, 0.28),
-    inset 0 0 0 10px rgba(0, 0, 0, 0.08);
-}
-.mtButton::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 39% 39%, var(--hole) 0 6px, transparent 7px),
-    radial-gradient(circle at 61% 39%, var(--hole) 0 6px, transparent 7px),
-    radial-gradient(circle at 39% 61%, var(--hole) 0 6px, transparent 7px),
-    radial-gradient(circle at 61% 61%, var(--hole) 0 6px, transparent 7px);
-}
-.mtButtonCoconut {
-  --b1: #b58a62;
-  --b2: #7d573b;
-  --b3: #523624;
-  --hole: #25170e;
-}
-
-.mtZip {
-  position: relative;
-  width: 96px;
-  height: 180px;
-  border-radius: 4px;
-  background: linear-gradient(90deg, #5d6e5c 0 24px, transparent 24px calc(100% - 24px), #5d6e5c calc(100% - 24px));
-  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.16);
-}
-.mtZip::before,
-.mtZip::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 24px;
-}
-.mtZip::before {
-  left: calc(50% - 24px);
-  background: repeating-linear-gradient(180deg, #c9c3b6 0 6px, transparent 6px 12px);
-}
-.mtZip::after {
-  left: 50%;
-  background: repeating-linear-gradient(180deg, transparent 0 6px, #b9b3a5 6px 12px);
-}
-.mtZipSlider {
-  position: absolute;
-  top: -8px;
-  left: calc(50% - 15px);
-  width: 30px;
-  height: 44px;
-  border-radius: 8px 8px 14px 14px;
-  background: linear-gradient(135deg, #f0ead9, #a9a08a);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-  z-index: 2;
-}
-
 /* ── Responsive ── */
 @media (max-width: 860px) {
   .mtWrap {
@@ -431,8 +362,7 @@
     grid-template-columns: 1fr;
   }
   .mtArt {
-    min-height: 0;
-    padding: 1.6rem;
+    min-height: 240px;
   }
 }
 
