@@ -242,7 +242,7 @@ export default function EvolvePage() {
                 </div>
               ) : filtered.length === 0 ? (
                 <div className="text-center py-20 text-gray-500 bg-white rounded-xl shadow-sm">
-                  <p className="font-heading text-2xl mb-2" style={{ color: "#1C2A3A" }}>No products found in Evolve</p>
+                  <p className="font-heading text-2xl mb-2" style={{ color: "#1C2A3A" }}>Coming Soon</p>
                   <p className="text-sm text-gray-400">Try adjusting your filters or check back soon for new arrivals.</p>
                 </div>
               ) : (

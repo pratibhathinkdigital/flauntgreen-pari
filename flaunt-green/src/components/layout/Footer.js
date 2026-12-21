@@ -35,11 +35,11 @@ const footerLinks = [
 const contactItems = [
   { icon: FaEnvelope, label: "support@flauntgreen.in", href: "mailto:support@flauntgreen.in" },
   { icon: FaPhone, label: "+91 7710030888", href: "tel:+917710030888" },
-  { icon: FaMapMarkerAlt, label: "Mumbai, India", href: "/location" },
+  { icon: FaMapMarkerAlt, label: "Mumbai, India" },
 ];
 
 const socials = [
-  { icon: MessageCircle, href: "#", label: "WhatsApp" },
+  { icon: MessageCircle, href: "https://wa.me/917710030888", label: "WhatsApp", target: "_blank", rel: "noopener noreferrer" },
   { icon: Facebook, href: "https://www.facebook.com/share/1Yu472FNV1/", label: "Facebook" },
   { icon: Linkedin, href: "https://www.linkedin.com/company/flauntgreen/", label: "LinkedIn" },
   { icon: Instagram, href: "https://www.instagram.com/flauntgreen?igsh=NnRhcWdsNmlramFs&igsi=NnRhcWdsNmlramFs", label: "Instagram" },
@@ -76,10 +76,12 @@ export default function Footer() {
               Sustainably Crafted. Timeless Fashion.
             </p>
             <div className="flex items-center gap-3 mt-5">
-              {socials.map(({ icon: Icon, href, label }) => (
+              {socials.map(({ icon: Icon, href, label, target, rel }) => (
                 <a
                   key={label}
                   href={href}
+                  target={target}
+                  rel={rel}
                   aria-label={label}
                   className="flex items-center justify-center w-9 h-9 rounded-full bg-[#9C8148] text-white transition-all duration-[250ms] hover:bg-[#8F7328] hover:scale-105"
                 >
@@ -117,21 +119,34 @@ export default function Footer() {
                 Contact
               </h3>
               <ul className="flex flex-col gap-[16px]">
-                {contactItems.map(({ icon: Icon, label, href }) => (
-                  <li key={label}>
-                    <Link
-                      href={href}
-                      className="inline-flex items-center gap-2 text-[14px] font-[400] text-[#D6D9E0] transition-colors duration-[250ms] hover:text-[var(--gold)] focus-visible:text-[var(--gold)]"
-                    >
+                {contactItems.map(({ icon: Icon, label, href }) => {
+                  const content = (
+                    <>
                       <Icon
                         size={16}
                         className="shrink-0"
                         style={{ transform: "scaleX(-1)" }}
                       />
                       {label}
-                    </Link>
-                  </li>
-                ))}
+                    </>
+                  );
+                  const className = "inline-flex items-center gap-2 text-[14px] font-[400] text-[#D6D9E0]";
+
+                  return (
+                    <li key={label}>
+                      {href ? (
+                        <Link
+                          href={href}
+                          className={`${className} transition-colors duration-[250ms] hover:text-[var(--gold)] focus-visible:text-[var(--gold)]`}
+                        >
+                          {content}
+                        </Link>
+                      ) : (
+                        <span className={className}>{content}</span>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>
