@@ -8,7 +8,7 @@ const footerLinks = [
     heading: "Shop",
     links: [
       { label: "New Arrivals", href: "/shop" },
-      { label: "Collection", href: "/collections" },
+      { label: "Collections", href: "/collections" },
       { label: "Dog Togs", href: "/dog_togs" },
       { label: "Shop All", href: "/shop" },
     ],

@@ -16,18 +16,21 @@ const slides = [
     image: "/assets/Banner11.png",
     alt: "Flaunt Green collection banner 1 of 3",
     focus: "100%",
+    href: "/collections/pristine",
   },
   {
     id: 2,
     image: "/assets/Banner2.png",
     alt: "Flaunt Green collection banner 2 of 3",
     focus: "0%",
+    href: "/collections/ekam",
   },
   {
     id: 3,
     image: "/assets/Banner4.png",
     alt: "Flaunt Green collection banner 3 of 3",
     focus: "65%",
+    href: "/dog_togs",
   },
 ];
 
@@ -74,7 +77,7 @@ export default function HeroSection() {
                   {hero.headline}
                 </h1>
                 <Link
-                  href="/collections/ekam"
+                  href={slide.href}
                   className="btn rounded-none inline-block text-xs uppercase tracking-[2px] font-medium mx-auto px-[30px] py-[14px] bg-[#8C7A4E] text-[#F5F1E8] transition-all duration-[250ms] hover:bg-[#7A6A3E]"
                 >
                   {hero.buttonText}

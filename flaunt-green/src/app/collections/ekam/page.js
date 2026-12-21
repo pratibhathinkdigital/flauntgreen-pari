@@ -233,7 +233,7 @@ export default function EkamPage() {
           }}
         >
           <a
-            href="#"
+            href="#four-forces"
             style={{
               fontFamily: "var(--font-body), 'Inter', sans-serif",
               fontSize: "12px",
@@ -380,7 +380,7 @@ export default function EkamPage() {
         </div>
       </section>
 
-      <section style={{ background: "#ffffff", padding: "104px 24px" }}>
+      <section id="four-forces" style={{ background: "#ffffff", padding: "104px 24px", scrollMarginTop: "110px" }}>
         <div style={{ maxWidth: "820px", margin: "0 auto 64px", textAlign: "center" }}>
           <h2
             style={{
