@@ -19,7 +19,7 @@ const subsections = [
   {
     id: "fg-impact",
     title: "FG IMPACT",
-    image: "/assets/FGImpact.png",
+    image: "/assets/FGImpactLP.jpg",
     href: "/fg-impact",
     cta: "READ MORE",
   },

@@ -6,23 +6,26 @@ const products = [
   {
     id: 1,
     name: "ASYMMETRIC PINTUCKS SHIRT",
-    desc: "Discover our signature shirt featuring a concealed placket for a sleek, hidden button front. Made from Medium Weight Khadi, it offers an exceptionally soft touch while maintaining durability.",
-    price: 5444,
+    desc: "Women's EcoVero Cowl Neck Top Elevate your wardrobe with this classic cowl top, available in a range of colors to suit your personal style. Crafted from skin-friendly EcoVero fabric, it offers a luxuriously smooth and drapey texture, ensuring comfort and a flattering fit. Its design strikes the perfect balance between modesty and chic sophistication, making it an ideal staple for any wardrobe. The elegant cowl neckline adds a touch of refinement, while the eco-conscious fabric underscores a commitment to sustainability. Versatile and timeless, this top is a must-have for effortless, stylish dressing that aligns with modern, eco-friendly values.",
+    price: 2726,
     image: "/assets/SP1.jpeg",
+    href: "/products/womens-ecovero-cowl-neck-top-6b0d565148c17/?path=her/topwear",
   },
   {
     id: 2,
     name: "KHADI BLAZER",
-    desc: "A sophisticated piece featuring a deep neckline that adds a modern edge to its classic design. The triangle flaps provide a distinctive, stylish detail.",
-    price: 8691,
+    desc: "Women's Khadi Cream Regular Fit Blazer This blazer is a sophisticated piece featuring a deep neckline that adds a modern edge to its classic design. The triangle flaps provide a distinctive, stylish detail, while the welt pockets offer both functionality and a polished look. Functional cuff plackets and a front button reflect traditional tailoring values. The combination of these elements creates a refined yet contemporary silhouette, perfect for both professional and elegant casual wear. This blazer effortlessly merges tailoring with innovative details, making it a versatile addition to any wardrobe.",
+    price: 8491,
     image: "/assets/sp2.png",
+    href: "/products/womens-khadi-cream-regular-fit-blazer-6b0e530ab7140/?path=her/outerwear",
   },
   {
     id: 3,
     name: "KHADI BIKER JACKET",
-    desc: "An easy, relaxed shift dress designed for a sophisticated corporate look with its unique triangle seam detail. The shift silhouette offers effortless style and comfort.",
-    price: 7376,
+    desc: "Men's Khadi Boxy Fit Suit Jacket This boxy suit jacket is crafted from hand-woven stiff khadi fabric, offering a structured and fresh silhouette. The jacket features curved pocket flaps, adding a distinctive design element that enhances its modern appeal. A chest welt pocket provides a classic touch, adding a sleek and functional detail. The use of stiff Khadi fabric ensures the jacket maintains its shape while offering a professional look. This blend of traditional craftsmanship with contemporary design makes the jacket an ideal choice for a standout, refined appearance in both formal and semi-formal settings.",
+    price: 8661,
     image: "/assets/SP3.jpeg",
+    href: "/products/mens-khadi-boxy-fit-suit-jacket-6b0d2c134e687/?path=him/outerwear",
   },
 ];
 
@@ -53,7 +56,7 @@ export default function StatementProducts() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-[44px]">
             {products.map((product) => (
-              <div key={product.id} className="flex flex-col">
+              <Link key={product.id} href={product.href} className="flex flex-col">
                 <div className="relative w-full" style={{ aspectRatio: "3 / 4" }}>
                   <Image
                     src={product.image}
@@ -91,7 +94,7 @@ export default function StatementProducts() {
                 >
                   ₹{product.price.toLocaleString("en-IN")}.00
                 </p>
-              </div>
+              </Link>
             ))}
           </div>
 

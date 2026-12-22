@@ -327,7 +327,7 @@ export default function EkamPage() {
         @media (max-width:860px){.cl-section{grid-template-columns:1fr}.cl-tagwrap{margin-bottom:.5rem}}
       `}</style>
 
-      <section className="journey" style={{ background: "#FCFAF7" }}>
+      {/* <section className="journey" style={{ background: "#FCFAF7" }}>
         <div style={{ maxWidth: "1060px", margin: "0 auto 40px", textAlign: "center" }}>
           <h1
             style={{
@@ -378,7 +378,7 @@ export default function EkamPage() {
             </article>
           ))}
         </div>
-      </section>
+      </section> */}
 
       <section id="four-forces" style={{ background: "#ffffff", padding: "104px 24px", scrollMarginTop: "110px" }}>
         <div style={{ maxWidth: "820px", margin: "0 auto 64px", textAlign: "center" }}>
