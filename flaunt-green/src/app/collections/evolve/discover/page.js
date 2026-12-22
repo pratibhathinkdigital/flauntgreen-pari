@@ -73,7 +73,7 @@ export default function DiscoverEvolvePage() {
           {/* Main Video: fills edge-to-edge without gaps */}
           <video
             ref={videoRef}
-            src="/videos/flauntgreen.mp4"
+            src="/videos/EvolveVideo.mp4"
             playsInline
             webkit-playsinline="true"
             x5-playsinline="true"
