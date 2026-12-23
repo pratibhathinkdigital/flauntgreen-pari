@@ -5,7 +5,7 @@ import { statementPieces } from "@/lib/content";
 const products = [
   {
     id: 1,
-    name: "ASYMMETRIC PINTUCKS SHIRT",
+    name: "Women's EcoVero Cowl Neck Top",
     desc: "Elevate your wardrobe with this classic cowl top, available in a range of colors to suit your personal style. Crafted from skin-friendly EcoVero fabric, it offers a luxuriously smooth and drapey texture, ensuring comfort and a flattering fit. Its design strikes the perfect balance between modesty and chic sophistication, making it an ideal staple for any wardrobe. The elegant cowl neckline adds a touch of refinement, while the eco-conscious fabric underscores a commitment to sustainability. Versatile and timeless, this top is a must-have for effortless, stylish dressing that aligns with modern, eco-friendly values.",
     price: 2726,
     image: "/assets/SP1.jpeg",
@@ -13,7 +13,7 @@ const products = [
   },
   {
     id: 2,
-    name: "KHADI BLAZER",
+    name: "Women's Khadi Cream Regular Fit Blazer",
     desc: "This blazer is a sophisticated piece featuring a deep neckline that adds a modern edge to its classic design. The triangle flaps provide a distinctive, stylish detail, while the welt pockets offer both functionality and a polished look. Functional cuff plackets and a front button reflect traditional tailoring values. The combination of these elements creates a refined yet contemporary silhouette, perfect for both professional and elegant casual wear. This blazer effortlessly merges tailoring with innovative details, making it a versatile addition to any wardrobe.",
     price: 8491,
     image: "/assets/sp2.png",
@@ -21,7 +21,7 @@ const products = [
   },
   {
     id: 3,
-    name: "KHADI BIKER JACKET",
+    name: "Men's Khadi Boxy Fit Suit Jacket",
     desc: "This boxy suit jacket is crafted from hand-woven stiff khadi fabric, offering a structured and fresh silhouette. The jacket features curved pocket flaps, adding a distinctive design element that enhances its modern appeal. A chest welt pocket provides a classic touch, adding a sleek and functional detail. The use of stiff Khadi fabric ensures the jacket maintains its shape while offering a professional look. This blend of traditional craftsmanship with contemporary design makes the jacket an ideal choice for a standout, refined appearance in both formal and semi-formal settings.",
     price: 8661,
     image: "/assets/SP3.jpeg",
